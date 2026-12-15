@@ -1,0 +1,29 @@
+node_modules/
+rea/
+.DS_Store
+Thumbs.db
+*.log
+scratch/
+edge_temp*/
+.env
+
+# etat runtime (contient le token API)
+canvas-data.json
+canvas-data*.json
+*.avant-restauration.json
+
+# build frontend
+client/dist/
+client/node_modules/
+
+# donnees privees (notes, uploads, backups du canvas)
+backups/
+public/uploads/
+*.pem
+*.key
+
+# sauvegardes locales
+*.bak
+*.bak.*
+*.pre-drawio
+*.pre-responsive

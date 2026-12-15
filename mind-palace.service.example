@@ -1,0 +1,34 @@
+[Unit]
+Description=Mind Palace — espace visuel de planification (Milanote style)
+Documentation=https://github.com/gusparfait/mind-palace
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mindpalace
+Group=mindpalace
+WorkingDirectory=/opt/mind-palace
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+ExecStart=/usr/bin/node /opt/mind-palace/server.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mind-palace
+
+# Durcissement : lecture seule hors du dossier du projet
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/mind-palace
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+{
+  "name": "mind-palace",
+  "version": "1.0.0",
+  "description": "Espace de travail et tableau blanc visuel style Milanote avec gestion multi-dossiers et multi-travaux",
+  "main": "server.js",
+  "scripts": {
+    "setup": "npm --prefix client install && npm --prefix client run build",
+    "build": "npm --prefix client run build",
+    "dev:client": "npm --prefix client run dev",
+    "start": "node server.js",
+    "test": "node --experimental-strip-types --test client/tests/security-utils.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "keywords": [
+    "milanote",
+    "visual-workspace",
+    "mind-palace",
+    "brainstorming",
+    "planning",
+    "canvas"
+  ],
+  "author": "gusparfait",
+  "license": "MIT"
+}
